@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bezittelijk voornaamwoord | Oefenen</title>
+
+  <style>
+    :root{
+      /* PALETTE (alleen deze kleuren als accent/UI) */
+      --cod: #ECEBDF;
+      --mustard: #C8A847;
+      --burnt: #BE7340;
+      --peaches: #E0AAA4;
+      --peri: #9CA1E8;
+      --leaf: #7C9953;
+
+      /* Neutrals (voor leesbaarheid/contrast) */
+      --ink: #1f2328;
+      --ink-soft: #2f353c;
+      --card: rgba(255,255,255,.72);
+      --card-border: rgba(31,35,40,.14);
+
+      --shadow: 0 10px 26px rgba(31,35,40,.10);
+      --shadow-soft: 0 6px 14px rgba(31,35,40,.08);
+
+      /* ✅ TITELFONT: geen bestand nodig, werkt op veel systemen */
+      --title-font:
+        "Segoe Print",
+        "Bradley Hand",
+        "Comic Sans MS",
+        "Marker Felt",
+        system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+      /* Body-font */
+      --body-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+
+    body{
+      margin: 0;
+      font-family: var(--body-font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(200,168,71,.25), transparent 55%),
+        radial-gradient(1000px 800px at 85% 30%, rgba(124,153,83,.22), transparent 60%),
+        radial-gradient(900px 900px at 40% 92%, rgba(190,115,64,.18), transparent 55%),
+        var(--cod);
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 16px 92px;
+    }
+
+    header{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .title{
+      margin: 0;
+      font-family: var(--title-font);
+      font-weight: 800;
+      letter-spacing: .3px;
+      font-size: clamp(28px, 3.2vw, 46px);
+      line-height: 1.05;
+      color: var(--ink);
+      /* iets meer “handwritten” vibe zonder druk te worden */
+      text-shadow: 0 1px 0 rgba(255,255,255,.65);
+    }
+
+    /* ---- alles hieronder is ongewijzigd t.o.v. jouw definitieve versie ---- */
+
+    .subtitle{
+      margin: 6px 0 0;
+      color: var(--ink-soft);
+      max-width: 62ch;
+      font-size: 15.5px;
+    }
+
+    .top-controls{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.66);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      font-size: 13.5px;
+    }
+
+    select{
+      border: 1px solid var(--card-border);
+      background: white;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    select:focus{ box-shadow: 0 0 0 3px rgba(156,161,232,.35); }
+
+    .tabs{
+      display: flex;
+      gap: 10px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab{
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,.65);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      font-size: 14px;
+      color: var(--ink);
+      transition: transform .08s ease, background .15s ease, opacity .15s ease;
+      user-select: none;
+    }
+    .tab:hover{ transform: translateY(-1px); background: rgba(255,255,255,.78); }
+    .tab[aria-selected="true"]{
+      background: rgba(200,168,71,.24);
+      border-color: rgba(200,168,71,.55);
+    }
+    .tab[aria-disabled="true"]{
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .grid{ display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .helper{
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+    }
+
+    .toolbar{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 12px;
+    }
+
+    .meta-toggle{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .question{
+      font-size: 18px;
+      font-weight: 700;
+      margin: 10px 0 12px;
+      line-height: 1.3;
+    }
+
+    .meta{
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+    }
+    .meta.show{ display: flex; }
+
+    .pill{
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,.62);
+      color: var(--ink-soft);
+    }
+
+    .options{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px){
+      .options{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .btn{
+      border: 1px solid rgba(31,35,40,.18);
+      background: white;
+      border-radius: 18px;
+      padding: 12px 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      transition: transform .08s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0); }
+    .btn:focus{ outline: none; box-shadow: 0 0 0 3px rgba(156,161,232,.35), var(--shadow-soft); }
+    .btn[disabled]{ opacity: .6; cursor: not-allowed; transform: none; }
+
+    .btn.secondary{ background: rgba(255,255,255,.74); }
+    .btn.mustard{ background: rgba(200,168,71,.25); border-color: rgba(200,168,71,.45); }
+    .btn.leaf{ background: rgba(124,153,83,.22); border-color: rgba(124,153,83,.45); }
+    .btn.burnt{ background: rgba(190,115,64,.20); border-color: rgba(190,115,64,.40); }
+    .btn.peaches{ background: rgba(224,170,164,.26); border-color: rgba(224,170,164,.50); }
+    .btn.peri{ background: rgba(156,161,232,.28); border-color: rgba(156,161,232,.55); }
+
+    .row{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .small{ font-size: 13.5px; color: var(--ink-soft); }
+
+    .help-drawer{
+      margin-top: 12px;
+      display: none;
+      border-top: 1px dashed rgba(31,35,40,.18);
+      padding-top: 12px;
+    }
+    .help-drawer.show{ display: block; }
+
+    .stack{ display: flex; flex-direction: column; gap: 10px; }
+
+    .rule{
+      border-left: 4px solid rgba(200,168,71,.65);
+      padding: 10px 12px;
+      background: rgba(255,255,255,.62);
+      border-radius: 14px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .progress-wrap{
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px;
+      background: rgba(236,235,223,.86);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(31,35,40,.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 20;
+    }
+    .progress{
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,35,40,.16);
+      background: rgba(255,255,255,.70);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .bar{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(
+        90deg,
+        rgba(200,168,71,.9),
+        rgba(124,153,83,.92),
+        rgba(156,161,232,.92)
+      );
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+    .progress-label{
+      min-width: 132px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 56px;
+      width: min(920px, calc(100% - 24px));
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(31,35,40,.16);
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 30;
+    }
+    .toast.show{ display: block; animation: pop .18s ease-out; }
+    @keyframes pop{
+      from{ transform: translateX(-50%) translateY(8px); opacity: 0; }
+      to{ transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+    .toast.bad{ border-color: rgba(180,35,24,.35); }
+    .toast-actions{
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .tab, .btn, .bar{ transition: none; }
+      .toast.show{ animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 class="title">Le possessif • Bezittelijk voornaamwoord</h1>
+        <p class="subtitle">
+          Kies een werkvorm en niveau. Bij goede antwoorden ga je meteen door. Bij foute antwoorden krijg je uitleg.
+        </p>
+      </div>
+
+      <div class="top-controls">
+        <div class="chip">
+          <span><strong>Niveau</strong></span>
+          <select id="levelSelect" aria-label="Kies niveau">
+            <option value="1">Niveau 1 — herkennen</option>
+            <option value="2">Niveau 2 — toepassen</option>
+            <option value="3">Niveau 3 — integreren</option>
+          </select>
+        </div>
+
+        <button id="resetBtn" class="btn secondary peri" type="button">Opnieuw</button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Werkvormen">
+      <div class="tab" id="tab1" role="tab" tabindex="0" aria-selected="true">Werkvorm 1 • Quiz</div>
+      <div class="tab" id="tab2" role="tab" tabindex="-1" aria-selected="false" aria-disabled="true">Werkvorm 2 • Sleep & Sorteer (binnenkort)</div>
+      <div class="tab" id="tab3" role="tab" tabindex="-1" aria-selected="false" aria-disabled="true">Werkvorm 3 • Missions (binnenkort)</div>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-label="Oefening">
+        <h2 id="modeTitle">Werkvorm 1 — Kies de juiste vorm</h2>
+        <p class="helper" id="modeHelp">Klik op het juiste bezittelijk voornaamwoord.</p>
+
+        <div class="toolbar">
+          <label class="meta-toggle">
+            <input id="metaToggle" type="checkbox" />
+            Toon info (geslacht / getal / tip)
+          </label>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="helpToggleBtn" class="btn secondary mustard" type="button">Snelle hulp</button>
+            <button id="hintBtn" class="btn secondary leaf" type="button">Hint</button>
+          </div>
+        </div>
+
+        <div class="meta" id="metaPills"></div>
+
+        <div class="question" id="questionText">—</div>
+
+        <div class="options" id="options"></div>
+
+        <div class="row">
+          <div class="small" id="scoreLine">Score: 0 goed • 0 fout</div>
+          <div class="small" id="qCountLine">Vraag 0/0</div>
+        </div>
+
+        <div class="help-drawer" id="helpDrawer">
+          <h2 style="margin-top:0;">Snelle hulp</h2>
+          <div class="stack">
+            <div class="pill">mannelijk ev. → mon / ton / son</div>
+            <div class="pill">vrouwelijk ev. → ma / ta / sa</div>
+            <div class="pill">meervoud → mes / tes / ses</div>
+            <div class="pill">ons/onze → notre / nos</div>
+            <div class="pill">jullie/uw → votre / vos</div>
+            <div class="pill">hun → leur / leurs</div>
+            <div class="rule">
+              <strong>Belangrijke regel:</strong> bij een vrouwelijk woord dat begint met een klinker of <em>h muet</em>, gebruik je
+              <strong>mon / ton / son</strong> (bv. <em>mon école</em>, <em>ton histoire</em>).
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="progress-wrap" aria-label="Voortgang">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="progress-label" id="progressLabel">0%</div>
+  </div>
+
+  <script>
+    const BANK = {
+      1: [
+        q("C’est ____ prof.", ["mon","ma","mes"], "mon", meta({pers:"mijn", n:"prof", g:"mannelijk", num:"enkelvoud"}), "prof is mannelijk enkelvoud → mon."),
+        q("C’est ____ copine.", ["mon","ma","mes"], "ma", meta({pers:"mijn", n:"copine", g:"vrouwelijk", num:"enkelvoud"}), "copine is vrouwelijk enkelvoud → ma."),
+        q("C’est ____ école.", ["mon","ma","mes"], "mon", meta({pers:"mijn", n:"école", g:"vrouwelijk", num:"enkelvoud", special:"klinker"}), "école is vrouwelijk maar begint met een klinker → mon (klinkerregel)."),
+        q("C’est ____ histoire.", ["ma","mon","mes"], "mon", meta({pers:"mijn", n:"histoire", g:"vrouwelijk", num:"enkelvoud", special:"h muet"}), "histoire is vrouwelijk maar begint met h muet → mon (h muet-regel)."),
+        q("Ce sont ____ parents.", ["mon","ma","mes"], "mes", meta({pers:"mijn", n:"parents", g:"mannelijk", num:"meervoud"}), "parents is meervoud → mes."),
+        q("J’aime ____ maths.", ["ma","mon","mes"], "mes", meta({pers:"mijn", n:"maths", g:"mannelijk", num:"meervoud"}), "maths is meervoud → mes.")
+      ],
+      2: [
+        q("Tu aimes ____ pizza ?", ["ta","ton","tes"], "ta", meta({pers:"jouw", n:"pizza", g:"vrouwelijk", num:"enkelvoud"}), "pizza is vrouwelijk enkelvoud → ta."),
+        q("Tu racontes ____ histoire.", ["ton","ta","tes"], "ton", meta({pers:"jouw", n:"histoire", g:"vrouwelijk", num:"enkelvoud", special:"h muet"}), "histoire begint met h muet → ton."),
+        q("Il cherche ____ sac à dos.", ["son","sa","ses"], "son", meta({pers:"zijn", n:"sac à dos", g:"mannelijk", num:"enkelvoud"}), "sac à dos is mannelijk enkelvoud → son."),
+        q("Elle adore ____ cantine.", ["son","sa","ses"], "sa", meta({pers:"haar", n:"cantine", g:"vrouwelijk", num:"enkelvoud"}), "cantine is vrouwelijk enkelvoud → sa."),
+        q("Nous aimons ____ prof.", ["notre","nos","leur"], "notre", meta({pers:"ons/onze", n:"prof", g:"mannelijk", num:"enkelvoud"}), "enkelvoud → notre."),
+        q("Vous aimez ____ croissants.", ["votre","vos","leur"], "vos", meta({pers:"jullie/uw", n:"croissants", g:"mannelijk", num:"meervoud"}), "meervoud → vos."),
+        q("Ils cherchent ____ baguettes.", ["leur","leurs","vos"], "leurs", meta({pers:"hun", n:"baguettes", g:"vrouwelijk", num:"meervoud"}), "meervoud → leurs.")
+      ],
+      3: [
+        q("À l’école, je vois ____ prof.", ["mon","ma","mes"], "mon", meta({context:"school", hint:"prof is mannelijk"}), "prof is mannelijk enkelvoud → mon."),
+        q("À l’école, je parle de ____ histoire.", ["mon","ma","mes"], "mon", meta({context:"school", hint:"h muet-regel"}), "histoire begint met h muet → mon."),
+        q("Au magasin, nous achetons ____ fromage.", ["notre","nos","leur"], "notre", meta({context:"winkel", hint:"enkelvoud"}), "fromage is enkelvoud → notre."),
+        q("À la boulangerie, ils prennent ____ croissants.", ["leur","leurs","vos"], "leurs", meta({context:"bakker", hint:"meervoud"}), "croissants is meervoud → leurs."),
+        q("En classe, vous faites ____ blagues.", ["votre","vos","ton"], "vos", meta({context:"klas", hint:"meervoud bij vous"}), "blagues is meervoud → vos."),
+        q("À la cantine, elle aime ____ pizza.", ["son","sa","ses"], "sa", meta({context:"eten", hint:"vrouwelijk"}), "pizza is vrouwelijk enkelvoud → sa.")
+      ]
+    };
+
+    function q(text, options, correct, metaPills, explanation){
+      return { text, options, correct, metaPills, explanation };
+    }
+
+    function meta({pers, n, g, num, special, context, hint}){
+      const pills = [];
+      if (context) pills.push({label: "Context: " + context});
+      if (pers) pills.push({label: "Persoon: " + pers});
+      if (n) pills.push({label: "Woord: " + n});
+      if (g) pills.push({label: "Geslacht: " + g});
+      if (num) pills.push({label: "Getal: " + num});
+      if (special) pills.push({label: "Let op: " + special});
+      if (hint) pills.push({label: "Tip: " + hint});
+      return pills;
+    }
+
+    const $ = (sel) => document.querySelector(sel);
+
+    const levelSelect = $("#levelSelect");
+    const resetBtn = $("#resetBtn");
+
+    const metaToggle = $("#metaToggle");
+    const metaPillsEl = $("#metaPills");
+
+    const helpToggleBtn = $("#helpToggleBtn");
+    const helpDrawer = $("#helpDrawer");
+
+    const hintBtn = $("#hintBtn");
+
+    const questionText = $("#questionText");
+    const optionsEl = $("#options");
+
+    const scoreLine = $("#scoreLine");
+    const qCountLine = $("#qCountLine");
+
+    const toast = $("#toast");
+    const bar = $("#bar");
+    const progressLabel = $("#progressLabel");
+
+    let level = 1, items = [], index = 0;
+    let correctCount = 0, wrongCount = 0;
+
+    let awaitingNext = false;
+
+    function load(){
+      level = Number(levelSelect.value);
+      items = shuffle([...BANK[level]]);
+      index = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      awaitingNext = false;
+      hideToast();
+      render();
+    }
+
+    function render(){
+      const total = items.length;
+
+      if(index >= total){
+        questionText.textContent = "Klaar! 🎯";
+        metaPillsEl.innerHTML = "";
+        optionsEl.innerHTML = `
+          <button class="btn leaf" type="button" id="againBtn">Nog een ronde (zelfde niveau)</button>
+          <button class="btn peri" type="button" id="levelUpBtn">Volgend niveau</button>
+        `;
+        $("#againBtn").addEventListener("click", load);
+        $("#levelUpBtn").addEventListener("click", () => {
+          levelSelect.value = String(Math.min(3, level + 1));
+          load();
+        });
+
+        updateLines(total, total);
+        updateProgress(total, total);
+        return;
+      }
+
+      const item = items[index];
+      questionText.textContent = item.text;
+
+      metaPillsEl.innerHTML = item.metaPills.map(p => `<span class="pill">${escapeHtml(p.label)}</span>`).join("");
+      metaPillsEl.classList.toggle("show", metaToggle.checked);
+
+      const colored = ["mustard","leaf","peri","peaches","burnt"];
+      optionsEl.innerHTML = item.options.map((opt, i) => {
+        const cls = colored[i % colored.length];
+        return `<button class="btn ${cls}" type="button" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+      }).join("");
+
+      optionsEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => check(btn.getAttribute("data-opt")));
+      });
+
+      updateLines(index, total);
+      updateProgress(index, total);
+    }
+
+    function disableOptions(disabled){
+      optionsEl.querySelectorAll("button").forEach(b => b.disabled = !!disabled);
+    }
+
+    function check(choice){
+      if(awaitingNext) return;
+
+      const item = items[index];
+      const ok = choice === item.correct;
+
+      if(ok){
+        correctCount++;
+        index++;
+        render();
+        return;
+      }
+
+      wrongCount++;
+      awaitingNext = true;
+      disableOptions(true);
+
+      const extra = buildTip(item.correct);
+      showWrongToast(
+        `Niet helemaal.\n\nJij koos: ${choice}\nCorrect: ${item.correct}\n\nWaarom? ${item.explanation}${extra ? ("\n\nExtra tip: " + extra) : ""}`
+      );
+    }
+
+    function buildTip(correct){
+      if(["mon","ton","son"].includes(correct)) return "mannelijk enkelvoud óf vrouwelijk met klinker/h muet → mon/ton/son.";
+      if(["ma","ta","sa"].includes(correct)) return "vrouwelijk enkelvoud (zonder klinker/h muet-regel) → ma/ta/sa.";
+      if(["mes","tes","ses"].includes(correct)) return "meervoud → mes/tes/ses.";
+      if(["notre","votre","leur"].includes(correct)) return "enkelvoud → notre/votre/leur.";
+      if(["nos","vos","leurs"].includes(correct)) return "meervoud → nos/vos/leurs.";
+      return "";
+    }
+
+    function nextAfterWrong(){
+      if(!awaitingNext) return;
+      awaitingNext = false;
+      hideToast();
+      index++;
+      render();
+    }
+
+    function showWrongToast(message){
+      toast.className = "toast show bad";
+      const msg = escapeHtml(message).replaceAll("\n", "<br>");
+      toast.innerHTML = `
+        <strong>Uitleg:</strong>
+        <div style="margin-top:6px; line-height:1.35;">${msg}</div>
+        <div class="toast-actions">
+          <button class="btn peri" id="nextBtn" type="button">Volgende</button>
+        </div>
+      `;
+      $("#nextBtn").addEventListener("click", nextAfterWrong);
+    }
+
+    function hideToast(){
+      toast.className = "toast";
+      toast.innerHTML = "";
+    }
+
+    function updateLines(done, total){
+      scoreLine.textContent = `Score: ${correctCount} goed • ${wrongCount} fout`;
+      qCountLine.textContent = `Vraag ${Math.min(done+1, total)}/${total}`;
+    }
+
+    function updateProgress(done, total){
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      bar.style.width = pct + "%";
+      progressLabel.textContent = pct + "%";
+    }
+
+    metaToggle.addEventListener("change", () => {
+      metaPillsEl.classList.toggle("show", metaToggle.checked);
+    });
+
+    helpToggleBtn.addEventListener("click", () => {
+      const open = helpDrawer.classList.toggle("show");
+      helpToggleBtn.textContent = open ? "Snelle hulp sluiten" : "Snelle hulp";
+    });
+
+    hintBtn.addEventListener("click", () => {
+      const item = items[index];
+      if(!item) return;
+      const tip = buildTip(item.correct);
+      if(tip) alert("Hint: " + tip);
+    });
+
+    levelSelect.addEventListener("change", load);
+    resetBtn.addEventListener("click", load);
+
+    function shuffle(arr){
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    load();
+  </script>
+</body>
+</html>
